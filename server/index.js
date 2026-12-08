@@ -15,6 +15,9 @@ mongoose.connect(process.env.MONGO_URI)
 
 app.use('/api/alerts', require('./routes/alert.js'));
 app.use('/api/auth', require('./routes/auth'));
+app.get('/api/health', (req, res) => {
+  res.json({ message: 'Server is running' });
+});
 
 
 
