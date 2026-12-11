@@ -3,6 +3,9 @@ const cors = require('cors');
 require('dotenv').config();
 const app = express();
 const mongoose = require('mongoose');
+const { startScheduler } = require('./services/scheduler');
+startScheduler();
+
 
 
 
@@ -20,9 +23,10 @@ app.get('/api/health', (req, res) => {
 });
 
 
-
-
 const PORT = process.env.PORT || 5001;
+
+
+
 
 
 
